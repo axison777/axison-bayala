@@ -12,6 +12,38 @@ try{
  for(const sql of JSON.parse(readFileSync('schema-statements.json','utf8')))await query(sql);
  const content=readFileSync('initial-content.json','utf8'),now=new Date().toISOString();
  await query('INSERT INTO portfolio(id,draft,published,updated_at,published_at) VALUES(1,?,?,?,?) ON CONFLICT(id) DO NOTHING',[content,content,now,now]);
+ await query('CREATE TABLE IF NOT EXISTS portfolio_content_updates (id TEXT PRIMARY KEY)');
+ await query(remote ? 'BEGIN' : 'BEGIN IMMEDIATE');
+ try {
+  const [row] = await query('SELECT draft,published FROM portfolio WHERE id=1' + (remote ? ' FOR UPDATE' : ''));
+  const updateId = 'bcb-and-project-links';
+  const applied = await query('SELECT id FROM portfolio_content_updates WHERE id=?',[updateId]);
+  if (!applied.length) {
+   const defaults = JSON.parse(content).projects;
+   const links = new Map(defaults.filter(project => project.externalUrl).map(project => [project.id,project.externalUrl]));
+   function updateProjects(value) {
+    const document = JSON.parse(value);
+    for (const project of document.projects) {
+     if (links.has(project.id) && project.externalUrl === undefined) project.externalUrl = links.get(project.id);
+    }
+    const newProjects = defaults.filter(project =>
+     ['bcb','site-tpe'].includes(project.id) && !document.projects.some(existing => existing.id === project.id)
+    );
+    document.projects.unshift(...newProjects);
+    return JSON.stringify(document);
+   }
+   const draft = updateProjects(row.draft);
+   const published = updateProjects(row.published);
+   if (draft !== JSON.stringify(JSON.parse(row.draft)) || published !== JSON.stringify(JSON.parse(row.published))) {
+    await query('UPDATE portfolio SET draft=?,published=?,revision=revision+1,updated_at=?,published_at=? WHERE id=1',[draft,published,now,now]);
+   }
+   await query('INSERT INTO portfolio_content_updates (id) VALUES (?)',[updateId]);
+  }
+  await query('COMMIT');
+ } catch (error) {
+  await query('ROLLBACK');
+  throw error;
+ }
  if(!(await query('SELECT id FROM admin WHERE id=1'))[0]){
   if(remote&&!process.env.ADMIN_INITIAL_PASSWORD)throw new Error('ADMIN_INITIAL_PASSWORD is required to create the remote admin account.');
   const password=process.env.ADMIN_INITIAL_PASSWORD||randomBytes(24).toString('base64url');if(password.length<14)throw new Error('ADMIN_INITIAL_PASSWORD: minimum 14 characters.');

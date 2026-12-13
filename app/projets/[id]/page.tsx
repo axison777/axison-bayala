@@ -46,6 +46,11 @@ export default async function ProjectDetail({params}: Props) {
         <aside>
           <p className="detail-label">Organisation</p>
           <p>{project.company}</p>
+          {project.externalUrl && (
+            <a href={project.externalUrl} target="_blank" rel="noopener noreferrer" className="button outline">
+              {new URL(project.externalUrl).hostname === 'play.google.com' ? 'Voir sur Google Play' : 'Visiter le site'} <ArrowUpRight size={17}/>
+            </a>
+          )}
           <a href={`mailto:${profile.email}?subject=${encodeURIComponent('Échanger à propos de ' + project.name)}`} className="button">Échanger sur ce projet <ArrowUpRight size={17}/></a>
         </aside>
       </div>

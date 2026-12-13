@@ -72,6 +72,47 @@
   "ratingsConfirmed": false,
   "projects": [
     {
+      "id": "bcb",
+      "visible": true,
+      "name": "BCB · Semaine du Client",
+      "type": "Application web et mobile · Satisfaction client",
+      "categories": [
+        "Frontend",
+        "Backend",
+        "Mobile",
+        "UI/UX"
+      ],
+      "tech": [
+        "React",
+        "Vite",
+        "Django",
+        "Django REST Framework"
+      ],
+      "company": "Banque Commerciale du Burkina · Tech Pôle Expertise",
+      "description": "Recueillir les avis des clients en agence via un QR code et suivre la satisfaction dans un tableau de bord.",
+      "detail": "Le client accède à un questionnaire sur son téléphone après avoir scanné un QR code associé à une agence et à une caisse. Un parcours assisté permet aussi à un agent de lancer le questionnaire pour le client. Le tableau de bord regroupe la gestion des questionnaires, des agences, des caisses et des points de collecte. Il permet de consulter les avis et les indicateurs de satisfaction, puis d’exporter les résultats. Les visuels présentés sont des maquettes et les chiffres affichés sont illustratifs.",
+      "visual": "project",
+      "images": [
+        "/images/bcb-parcours-mobile.jpg",
+        "/images/bcb-tableau-de-bord.jpg"
+      ]
+    },
+    {
+      "id": "site-tpe",
+      "visible": true,
+      "name": "Site Tech Pôle Expertise",
+      "type": "Site institutionnel",
+      "categories": [
+        "Frontend"
+      ],
+      "tech": [],
+      "company": "Tech Pôle Expertise",
+      "description": "Site de présentation de Tech Pôle Expertise et de ses services.",
+      "detail": "Le site présente les activités et les solutions numériques de Tech Pôle Expertise, ainsi que ses coordonnées.",
+      "visual": "project",
+      "externalUrl": "https://site.tpe.bf/"
+    },
+    {
       "id": "sms-nana",
       "visible": true,
       "name": "SMS Nanan",
@@ -100,7 +141,8 @@
         "/images/sms-nanan-1.jpg",
         "/images/sms-nanan-login.jpg"
       ],
-      "loginImage": "/images/sms-nanan-login.jpg"
+      "loginImage": "/images/sms-nanan-login.jpg",
+      "externalUrl": "https://sms.tpe.bf/"
     },
     {
       "id": "parcmanager",
@@ -217,7 +259,8 @@
         "/images/mdla-shop.jpg",
         "/images/mdla-login.jpg"
       ],
-      "loginImage": "/images/mdla-login.jpg"
+      "loginImage": "/images/mdla-login.jpg",
+      "externalUrl": "https://mdlaservices.com/"
     },
     {
       "id": "apec",
@@ -249,7 +292,8 @@
         "/images/apec-mobile-login.jpg"
       ],
       "loginImage": "",
-      "role": "Réalisation des maquettes UI/UX et conception des interfaces de l’application. Optimisation et assistance au développement mobile dans le cadre des projets de Tech Pôle Expertise."
+      "role": "Réalisation des maquettes UI/UX et conception des interfaces de l’application. Optimisation et assistance au développement mobile dans le cadre des projets de Tech Pôle Expertise.",
+      "externalUrl": "https://play.google.com/store/apps/details?id=com.apec.techpole&hl=fr"
     },
     {
       "id": "apec-web",
@@ -276,7 +320,8 @@
         "/images/apec-web-login.jpg"
       ],
       "loginImage": "/images/apec-web-login.jpg",
-      "role": "Réalisation des maquettes UI/UX du projet APEC."
+      "role": "Réalisation des maquettes UI/UX du projet APEC.",
+      "externalUrl": "https://apec.bf/"
     },
     {
       "id": "sms-nana-uiux",
