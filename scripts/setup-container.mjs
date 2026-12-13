@@ -46,6 +46,19 @@ try{
    }
    await query('INSERT INTO portfolio_content_updates (id) VALUES (?)',[updateId]);
   }
+  const whatsappUpdateId = 'portfolio-whatsapp-76220970';
+  const whatsappApplied = await query('SELECT id FROM portfolio_content_updates WHERE id=?',[whatsappUpdateId]);
+  if (!whatsappApplied.length) {
+   const [current] = await query('SELECT draft,published FROM portfolio WHERE id=1');
+   function updateWhatsApp(value) {
+    const document = JSON.parse(value);
+    document.profile.whatsapp = '+226 76 22 09 70';
+    return JSON.stringify(document);
+   }
+   await query('UPDATE portfolio SET draft=?,published=?,revision=revision+1,updated_at=?,published_at=? WHERE id=1',
+    [updateWhatsApp(current.draft),updateWhatsApp(current.published),now,now]);
+   await query('INSERT INTO portfolio_content_updates (id) VALUES (?)',[whatsappUpdateId]);
+  }
   await query('COMMIT');
  } catch (error) {
   await query('ROLLBACK');
