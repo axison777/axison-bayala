@@ -78,6 +78,26 @@ try{
    }
    await query('INSERT INTO portfolio_content_updates (id) VALUES (?)',[coverUpdateId]);
   }
+  const confidentialUpdateId = 'economat-confidential';
+  const confidentialApplied = await query('SELECT id FROM portfolio_content_updates WHERE id=?',[confidentialUpdateId]);
+  if (!confidentialApplied.length) {
+   const [current] = await query('SELECT draft,published FROM portfolio WHERE id=1');
+   function protectEconomat(value) {
+    const document = JSON.parse(value);
+    const project = document.projects.find(item => item.id === 'economat-uiux');
+    if (!project) return value;
+    project.confidential = true;
+    for (const key of ['images','mobileImages','loginImage','externalUrl']) delete project[key];
+    project.detail = project.detail.replace(' Les visuels présentés sont les maquettes UI/UX du projet.','');
+    return JSON.stringify(document);
+   }
+   const draft = protectEconomat(current.draft);
+   const published = protectEconomat(current.published);
+   if (draft !== current.draft || published !== current.published) {
+    await query('UPDATE portfolio SET draft=?,published=?,revision=revision+1,updated_at=?,published_at=? WHERE id=1',[draft,published,now,now]);
+   }
+   await query('INSERT INTO portfolio_content_updates (id) VALUES (?)',[confidentialUpdateId]);
+  }
   await query('COMMIT');
  } catch (error) {
   await query('ROLLBACK');

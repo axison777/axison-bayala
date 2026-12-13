@@ -348,3 +348,6 @@
 @media (max-width: 480px) { .header-name { font-size: 16px; }.header .brand-mark { font-size: 28px; margin-right: 9px; }.hero-workshop { height: 400px; }.workshop-browser { width: 90%; left: 1%; }.workshop-canvas { min-height: 210px; padding-inline: 14px; }.workshop-preview>strong { font-size: 22px; }.workshop-shape { width: 65px; height: 65px; right: 14px; }.workshop-shape svg { width: 33px; }.workshop-code { top: 250px; width: 84%; padding: 12px; }.workshop-code code { font-size: 9px; }.workshop-code>div { font-size: 9px; }.workshop-mobile { top: 180px; width: 87px; height: 171px; padding-inline: 9px; }.workshop-mobile>b { font-size: 12px; }.workshop-speaker { left: 25px; }.workshop-cloud { right: 0; }.workshop-caption { font-size: 10px; gap: 8px; }.workshop-orbit { width: 260px; height: 260px; left: 8%; } }
 
 .home-hero { width: 100%; padding-inline: max(24px, calc((100% - 1200px) / 2)); }
+
+.private-art { position: relative; isolation: isolate; overflow: hidden; }
+.private-art::before { content: ""; position: absolute; inset: 14%; z-index: -1; background: repeating-linear-gradient(0deg, #b98da866 0 9px, transparent 9px 27px), linear-gradient(90deg, #8b394773 30%, #30243372 30%); border-radius: 14px; filter: blur(12px); opacity: .55; }

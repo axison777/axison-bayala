@@ -363,17 +363,9 @@
       ],
       "company": "Tech Pôle Expertise",
       "description": "Conception des maquettes UI/UX et développement du frontend React pour la gestion d’un économat.",
-      "detail": "Conception des écrans de tableau de bord, catalogue articles, clients, approvisionnements, inventaires et transferts, puis développement des interfaces en React. Le travail organise les indicateurs, les tableaux et les actions des utilisateurs dans une interface cohérente. Les visuels présentés sont les maquettes UI/UX du projet.",
+      "detail": "Conception des écrans de tableau de bord, catalogue articles, clients, approvisionnements, inventaires et transferts, puis développement des interfaces en React. Le travail organise les indicateurs, les tableaux et les actions des utilisateurs dans une interface cohérente.",
       "visual": "project",
-      "confidential": false,
-      "images": [
-        "/images/uiux/economat-uiux-1.jpg",
-        "/images/uiux/economat-uiux-2.jpg",
-        "/images/uiux/economat-uiux-3.jpg",
-        "/images/uiux/economat-uiux-4.jpg",
-        "/images/uiux/economat-uiux-5.jpg",
-        "/images/uiux/economat-uiux-6.jpg"
-      ],
+      "confidential": true,
       "role": "Conception des interfaces, réalisation des maquettes UI/UX et développement du frontend en React."
     },
     {
