@@ -59,6 +59,25 @@ try{
     [updateWhatsApp(current.draft),updateWhatsApp(current.published),now,now]);
    await query('INSERT INTO portfolio_content_updates (id) VALUES (?)',[whatsappUpdateId]);
   }
+  const coverUpdateId = 'site-tpe-hero-cover';
+  const coverApplied = await query('SELECT id FROM portfolio_content_updates WHERE id=?',[coverUpdateId]);
+  if (!coverApplied.length) {
+   const [current] = await query('SELECT draft,published FROM portfolio WHERE id=1');
+   const cover = '/images/site-tpe-hero.jpg';
+   function updateCover(value) {
+    const document = JSON.parse(value);
+    const project = document.projects.find(item => item.id === 'site-tpe');
+    if (!project || project.images?.[0] === cover) return value;
+    project.images = [cover,...(project.images ?? []).filter(image => image !== cover)].slice(0,12);
+    return JSON.stringify(document);
+   }
+   const draft = updateCover(current.draft);
+   const published = updateCover(current.published);
+   if (draft !== current.draft || published !== current.published) {
+    await query('UPDATE portfolio SET draft=?,published=?,revision=revision+1,updated_at=?,published_at=? WHERE id=1',[draft,published,now,now]);
+   }
+   await query('INSERT INTO portfolio_content_updates (id) VALUES (?)',[coverUpdateId]);
+  }
   await query('COMMIT');
  } catch (error) {
   await query('ROLLBACK');

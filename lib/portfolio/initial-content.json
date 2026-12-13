@@ -110,7 +110,10 @@
       "description": "Site de présentation de Tech Pôle Expertise et de ses services.",
       "detail": "Le site présente les activités et les solutions numériques de Tech Pôle Expertise, ainsi que ses coordonnées.",
       "visual": "project",
-      "externalUrl": "https://site.tpe.bf/"
+      "externalUrl": "https://site.tpe.bf/",
+      "images": [
+        "/images/site-tpe-hero.jpg"
+      ]
     },
     {
       "id": "sms-nana",
