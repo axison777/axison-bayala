@@ -251,15 +251,12 @@
       ],
       "company": "Maison de l’Allemagne · Freelance",
       "description": "Une plateforme qui relie formation en allemand, boutique en ligne et suivi des dossiers d’import-export.",
-      "detail": "MDLA Service accompagne les échanges entre l’Allemagne et l’Afrique. La plateforme associe un site de présentation, un catalogue de formations et une boutique. Son administration centralise les cours et leur validation, les produits en stock ou sur commande, ainsi que le suivi des dossiers logistiques et de leur statut. Des espaces dédiés organisent aussi les utilisateurs, la communication et le marketing. Le projet repose sur React et une API Node.js/Express avec PostgreSQL. La capture de la vue d’ensemble présente des indicateurs de démonstration.",
+      "detail": "MDLA Service accompagne les échanges entre l’Allemagne et l’Afrique. La plateforme associe un site de présentation, un catalogue de formations et une boutique. Son administration centralise les cours et leur validation, les produits en stock ou sur commande, ainsi que le suivi des dossiers logistiques et de leur statut. Des espaces dédiés organisent aussi les utilisateurs, la communication et le marketing. Le projet repose sur React et une API Node.js/Express avec PostgreSQL.",
       "visual": "learning",
       "images": [
-        "/images/mdla-dashboard.jpg",
-        "/images/mdla-training.jpg",
         "/images/mdla-shop.jpg",
-        "/images/mdla-login.jpg"
+        "/images/mdla-training.jpg"
       ],
-      "loginImage": "/images/mdla-login.jpg",
       "externalUrl": "https://mdlaservices.com/"
     },
     {

@@ -16,7 +16,7 @@ try{
  await query(remote ? 'BEGIN' : 'BEGIN IMMEDIATE');
  try {
   const [row] = await query('SELECT draft,published FROM portfolio WHERE id=1' + (remote ? ' FOR UPDATE' : ''));
-  const updateId = 'bcb-and-project-links';
+  const updateId = 'bcb-and-project-links-public-mdla';
   const applied = await query('SELECT id FROM portfolio_content_updates WHERE id=?',[updateId]);
   if (!applied.length) {
    const defaults = JSON.parse(content).projects;
@@ -25,6 +25,13 @@ try{
     const document = JSON.parse(value);
     for (const project of document.projects) {
      if (links.has(project.id) && project.externalUrl === undefined) project.externalUrl = links.get(project.id);
+    }
+    const mdla = document.projects.find(project => project.id === 'allemagne');
+    const publicMdla = defaults.find(project => project.id === 'allemagne');
+    if (mdla) {
+     mdla.images = publicMdla.images;
+     delete mdla.loginImage;
+     mdla.detail = mdla.detail.replace(' La capture de la vue d’ensemble présente des indicateurs de démonstration.','');
     }
     const newProjects = defaults.filter(project =>
      ['bcb','site-tpe'].includes(project.id) && !document.projects.some(existing => existing.id === project.id)
