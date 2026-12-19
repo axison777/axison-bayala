@@ -102,3 +102,16 @@ Les tests couvrent le serveur Next.js réel avec une base locale isolée, les mi
 - `.env.example` : variables à configurer, sans secrets.
 
 Le dossier `data/`, les fichiers `.env*` privés et les identifiants locaux sont exclus du dépôt et de l’image Docker.
+
+### Site public statique sur Render
+
+Déployer un **Static Site** depuis ce dépôt avec la commande
+`npm ci && npm run build:static` et le dossier de publication `out`.
+Renseigner `PORTFOLIO_SOURCE_URL` avec l'URL du Web Service existant.
+Le build récupère le contenu publié et les médias associés. Sans cette variable,
+le build local utilise les données initiales du dépôt.
+
+Pour reconstruire le site public à chaque publication depuis le tableau de bord,
+copier le Deploy Hook du **Static Site** dans la variable secrète
+`RENDER_STATIC_DEPLOY_HOOK` du **Web Service**. L'administration reste sur
+le Web Service et les visiteurs utilisent l'URL du Static Site.
